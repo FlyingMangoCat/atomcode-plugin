@@ -5,3 +5,10 @@ config/config/*.yaml
 data/
 *.log
 .DS_Store
+
+# 本地开发记录，不进仓库
+DEVELOPMENT.md
+
+# 工具目录，不进仓库
+.security/
+.codeartsdoer/
