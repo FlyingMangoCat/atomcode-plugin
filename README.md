@@ -140,8 +140,8 @@ https://gitee.com/huifeidemangguomao/atomcode-plugin
 本项目参考了以下优秀开源项目的设计与实现：
 
 - **[miao-plugin](https://github.com/yoimiya-kokomi/miao-plugin)**：组件组织、App.js 声明式注册、Version.js 核心探测
-- **[liulian-plugin](https://github.com/FlyingMangoCat/liulian-plugin)**/**[Gitcode 镜像](https://gitcode.com/huifeidemangguomao/liulian-plugin)**：自包含基类思路（adapter/lib/plugin.js）
-- **[MangoCat-Yunzai](https://github.com/FlyingMangoCat/MangoCat-Yunzai)**/**[Gitcode 镜像](https://gitcode.com/bairimenggongchang/MangoCat-Yunzai)**：测试风格（node:test）、配置 schema 规范、安全审计红线规则
-- **[AtomCode](https://github.com/atomgit-atomcode/atomcode)**/**[Gitcode](https://gitcode.com/atomgit_atomcode/atomcode)**：AI coding agent 能力接口、daemon HTTP/SSE API、登录双通道设计
+- **[liulian-plugin](https://github.com/FlyingMangoCat/liulian-plugin)**[（Gitcode 镜像）](https://gitcode.com/huifeidemangguomao/liulian-plugin)：自包含基类思路（adapter/lib/plugin.js）
+- **[MangoCat-Yunzai](https://github.com/FlyingMangoCat/MangoCat-Yunzai)**[（Gitcode 镜像）](https://gitcode.com/bairimenggongchang/MangoCat-Yunzai)：测试风格（node:test）、配置 schema 规范、安全审计红线规则
+- **[AtomCode](https://github.com/atomgit-atomcode/atomcode)**[（Gitcode）](https://gitcode.com/atomgit_atomcode/atomcode)：AI coding agent 能力接口、daemon HTTP/SSE API、登录双通道设计
 
 感谢上述项目的作者与贡献者，本项目的许多设计思路与代码组织方式受益于此。
