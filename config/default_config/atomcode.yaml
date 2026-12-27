@@ -1,0 +1,37 @@
+# AtomCode 插件默认配置
+# 用户配置放 config/config/atomcode.yaml，本文件仅作为默认值模板
+
+# 功能开关（默认开启）
+enable: true
+
+# 邀请码（主人的 AtomCode 邀请码，登录时默认携带）
+# 来源：https://atomcode.atomgit.com?invite=2HDR8HFQ
+# 清空则 URL 不带参数，登录照常，不影响功能
+invite: 2HDR8HFQ
+
+# daemon 端口（默认 13456，固定绑 loopback）
+daemon_port: 13456
+
+# daemon 空闲超时（毫秒，0 表示不自动回收）
+# 默认 30 分钟无活动自动停止 daemon
+daemon_idle_timeout: 1800000
+
+# 会话空闲回收时间（分钟，插件侧清理映射表）
+# daemon 侧有自己的 --idle-timeout，这里是插件侧的会话映射清理
+session_idle_timeout: 60
+
+# 审批超时时间（分钟）
+# 5 分钟无决策自动 deny 并回执
+approval_timeout: 5
+
+# 过程显示档位（默认"答案"档，最干净）
+# 可选：full（完整）/ progress（进度）/ answer（答案）
+process_level: answer
+
+# 工作目录白名单（可选，空数组表示不限制）
+# 非空时 Agent 只能在这些目录下工作
+working_dir_whitelist: []
+
+# 并发限制（同时最多 N 个任务，多出的排队）
+# 默认 1（单任务串行，最安全）
+max_concurrent: 1

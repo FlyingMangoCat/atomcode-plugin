@@ -1,0 +1,51 @@
+/**
+ * 帮助指令
+ * 
+ * #atomcode帮助 - 显示插件使用说明
+ */
+
+import App from '#atomcode/App'
+
+const app = App.init({
+  id: 'help',
+  name: '帮助',
+  desc: 'AtomCode 插件帮助'
+})
+
+app.reg({
+  help: {
+    fn: async function(e) {
+      const helpText = [
+        '【AtomCode 插件】',
+        '',
+        '指令列表：',
+        '#atomcode <任务> - 派发 AI 编码任务',
+        '#atomcode新会话 - 开始新会话',
+        '#atomcode目录 [路径] - 查看/切换工作目录',
+        '#atomcode停止 - 停止当前任务',
+        '#atomcode过程 [完整|进度|答案] - 过程显示档位',
+        '#atomcode登录 - 扫码登录（免费额度）',
+        '#atomcode额度 - 查询 CodingPlan 用量',
+        '#atomcode安装 - 安装/更新 atomcode',
+        '#atomcode更新 - 检查上游新版',
+        '#atomcode配置 - 查看配置摘要',
+        '#atomcode帮助 - 显示本帮助',
+        '',
+        '【权限下放风险提示】',
+        'AI Agent 拥有执行命令、读写文件的能力。',
+        '把使用权下放给管理员/其他级别前请想清楚：',
+        '- 被授权者能用 Agent 在你机器上干活，干坏了后果自负',
+        '- 建议只下放给信得过的核心成员',
+        '- 写入类能力比只读查询风险高一个量级',
+        '',
+        '【更多信息】',
+        '仓库：https://gitee.com/huifeidemangguomao/atomcode-plugin'
+      ].join('\n')
+      
+      return e.reply(helpText, true)
+    },
+    rule: /^#atomcode帮助$/i
+  }
+})
+
+export const help = app.v3App()

@@ -1,0 +1,95 @@
+# AtomCode 插件配置语义描述
+# 参考 docs/config-schema/README.md
+# FMC 本体的面板会读取本文件生成中文表单
+
+atomcode.yaml:
+
+  # 功能开关
+  enable:
+    title: 功能开关
+    type: switch
+    hint: 关闭后插件不响应任何指令
+
+  # 邀请码
+  invite:
+    title: 邀请码
+    type: text
+    hint: |
+      填你的 AtomCode 邀请码，通过此链接登录的用户将为你的账号积累邀请奖励。
+      来源：https://atomcode.atomgit.com?invite=<你的码>
+      清空则登录 URL 不带邀请码参数，不影响登录功能。
+
+  # daemon 端口
+  daemon_port:
+    title: daemon 端口
+    type: number
+    unit: 端口号
+    min: 1024
+    max: 65535
+    hint: |
+      daemon 监听端口（默认 13456）。
+      固定绑 127.0.0.1，外部无法访问，安全性由系统保证。
+
+  # daemon 空闲超时
+  daemon_idle_timeout:
+    title: daemon 空闲超时
+    type: number
+    unit: 毫秒
+    min: 0
+    max: 86400000
+    hint: |
+      daemon 空闲多久后自动停止（默认 30 分钟）。
+      0 表示不自动回收，daemon 一直运行。
+
+  # 会话空闲回收
+  session_idle_timeout:
+    title: 会话空闲回收
+    type: number
+    unit: 分钟
+    min: 5
+    max: 1440
+    hint: 插件侧会话映射多久无活动后清理（默认 60 分钟）
+
+  # 审批超时
+  approval_timeout:
+    title: 审批超时
+    type: number
+    unit: 分钟
+    min: 1
+    max: 60
+    hint: 审批请求多久无决策后自动拒绝（默认 5 分钟）
+
+  # 过程显示档位
+  process_level:
+    title: 过程显示档位
+    type: enum
+    options:
+      - { value: full, label: "full：完整（显示思考、工具调用细节）" }
+      - { value: progress, label: "progress：进度（显示工具行动，不显示思考）" }
+      - { value: answer, label: "answer：答案（只显示最终结果，最干净）" }
+    hint: |
+      控制任务执行过程的显示详细程度。
+      默认"答案"档最干净，只显示最终结果。
+
+  # 工作目录白名单
+  working_dir_whitelist:
+    title: 工作目录白名单
+    type: list
+    hint: |
+      一行一个目录路径，Agent 只能在这些目录下工作。
+      留空表示不限制（Agent 可以在任意目录工作）。
+      示例：
+        /home/user/project1
+        /home/user/project2
+
+  # 并发限制
+  max_concurrent:
+    title: 并发限制
+    type: number
+    unit: 个
+    min: 1
+    max: 10
+    hint: |
+      同时最多允许几个任务并发执行（默认 1）。
+      数值越大并发能力越强，但资源消耗也越大。
+      建议保持默认，除非机器性能很好。

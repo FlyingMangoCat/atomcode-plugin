@@ -1,0 +1,35 @@
+# AtomCode 插件权限声明（L2 层）
+# 参考 docs/plugin-contract.md §3.1
+# 本声明用于 FMC 本体的插件审计与分级排序，其他核心会忽略
+
+name: atomcode-plugin
+version: 0.1.0
+entry: index.js
+author: 会飞的芒果猫
+source: https://gitee.com/huifeidemangguomao/atomcode-plugin
+
+# 权限声明（按实际填写，用不到就不写）
+permissions:
+  # 文件系统：需要读写 ~/.atomcode/ 下的配置、会话、token 文件
+  fs:
+    - ~/.atomcode/**
+    - ./plugins/atomcode-plugin/config/**
+    - ./data/atomcode/**
+  
+  # 命令执行：安装/更新 atomcode 官方构建，启动 daemon 进程
+  exec:
+    - curl
+    - wget
+    - bash
+    - sh
+    - atomcode
+  
+  # 网络访问：下载官方构建、连接本地 daemon HTTP API
+  net:
+    - localhost:13456
+    - github.com
+    - gitee.com
+    - atomcode.atomgit.com
+  
+  # 主人身份：安装/配置/审批决策需要主人权限
+  master: true

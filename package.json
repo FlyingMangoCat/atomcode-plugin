@@ -1,0 +1,43 @@
+{
+  "name": "atomcode-plugin",
+  "version": "0.1.0",
+  "description": "AtomCode 的云崽插件 - 把 AI coding agent 接进 QQ 群",
+  "type": "module",
+  "imports": {
+    "#atomcode": "./components/index.js",
+    "#atomcode/App": "./components/App.js",
+    "#atomcode/Cfg": "./components/Cfg.js",
+    "#atomcode/Common": "./components/Common.js",
+    "#atomcode/Data": "./components/Data.js",
+    "#atomcode/Format": "./components/Format.js",
+    "#atomcode/Version": "./components/Version.js",
+    "#atomcode/Plugin": "./components/common/Plugin.js",
+    "#atomcode/daemon": "./lib/daemon.js",
+    "#atomcode/bridge": "./lib/bridge.js",
+    "#atomcode/installer": "./lib/installer.js",
+    "#atomcode/auth": "./lib/auth.js",
+    "#atomcode/session": "./lib/session.js",
+    "#atomcode/gate": "./lib/gate.js"
+  },
+  "keywords": [
+    "yunzai",
+    "plugin",
+    "atomcode",
+    "ai",
+    "coding-agent"
+  ],
+  "author": "会飞的芒果猫",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/huifeidemangguomao/atomcode-plugin"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1",
+    "moment": "^2.31.0",
+    "yaml": "^2.9.1"
+  }
+}
