@@ -88,6 +88,39 @@ test('Version 核心探测', async () => {
   }
 })
 
+test('Version CHANGELOG 解析', async () => {
+  const { default: Version } = await import('#atomcode/Version')
+  
+  // 当前版本号与 package.json 一致
+  assert.equal(Version.version, Version.currentVersion, 'currentVersion 应与 package.json 版本一致')
+  
+  // changelogs 非空且结构正确
+  const changelogs = Version.changelogs
+  assert.ok(Array.isArray(changelogs), 'changelogs 应为数组')
+  assert.ok(changelogs.length > 0, 'changelogs 不应为空')
+  
+  const first = changelogs[0]
+  assert.ok(first.version, '版本条目应有 version')
+  assert.ok(Array.isArray(first.logs), '版本条目应有 logs 数组')
+  
+  // 一级条目结构：title 为 HTML 字符串，logs 为子条目数组
+  const entry = first.logs[0]
+  assert.equal(typeof entry.title, 'string', '一级条目 title 应为字符串')
+  assert.ok(Array.isArray(entry.logs), '一级条目应有 logs 子数组')
+  
+  // 行内标记转换：反引号转 cmd span，星号前缀已剥离
+  for (const log of first.logs) {
+    assert.ok(!log.title.startsWith('*'), 'title 不应残留 * 前缀')
+    for (const sub of log.logs) {
+      assert.ok(!sub.startsWith('*'), '子条目不应残留 * 前缀')
+    }
+  }
+  
+  // 手动重载不报错
+  const reloaded = Version.reloadChangelog(4)
+  assert.ok(reloaded.changelogs.length > 0, 'reloadChangelog 应返回解析结果')
+})
+
 test('Format 格式化工具', async () => {
   const { default: Format } = await import('#atomcode/Format')
   

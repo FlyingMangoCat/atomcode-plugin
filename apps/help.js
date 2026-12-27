@@ -2,9 +2,11 @@
  * 帮助指令
  * 
  * #atomcode帮助 - 显示插件使用说明
+ * #atomcode更新日志 - 渲染版本更新日志卡片
  */
 
 import App from '#atomcode/App'
+import Version from '#atomcode/Version'
 
 const app = App.init({
   id: 'help',
@@ -29,6 +31,7 @@ app.reg({
         '#atomcode安装 - 安装/更新 atomcode',
         '#atomcode更新 - 检查上游新版',
         '#atomcode配置 - 查看配置摘要',
+        '#atomcode更新日志 - 查看版本更新日志',
         '#atomcode帮助 - 显示本帮助',
         '',
         '【权限下放风险提示】',
@@ -45,6 +48,55 @@ app.reg({
       return e.reply(helpText, true)
     },
     rule: /^#atomcode帮助$/i
+  },
+
+  changelog: {
+    fn: async function(e) {
+      // 渲染版本更新日志卡片
+      const changelogs = Version.changelogs
+      const currentVersion = Version.currentVersion
+
+      if (!changelogs || changelogs.length === 0) {
+        return e.reply('暂无更新日志', true)
+      }
+
+      // 使用 FMC 的 e.runtime.render 渲染卡片
+      // 模板路径：resources/atomcode/version-info.html
+      // 数据：{ currentVersion, changelogs }
+      try {
+        await e.runtime.render(
+          'atomcode-plugin',  // 插件名（用于 pluResPath 计算）
+          'atomcode/version-info',  // 模板路径（相对 resources/）
+          {
+            currentVersion,
+            changelogs,
+            sys: {
+              scale: 1.2,  // 放大 1.2 倍（照 miao 的 scale）
+              copyright: `Created By AtomCode Plugin v${Version.version}`
+            }
+          },
+          {
+            retType: 'default'  // 直接回复图片
+          }
+        )
+      } catch (err) {
+        // 渲染失败降级为文字
+        console.error('[AtomCode] 更新日志渲染失败:', err.message)
+        let text = `【AtomCode 更新日志】当前版本 ${currentVersion}\n\n`
+        for (const cl of changelogs) {
+          text += `版本 ${cl.version}：\n`
+          for (const log of cl.logs) {
+            text += `* ${log.title}\n`
+            for (const sub of log.logs) {
+              text += `  - ${sub}\n`
+            }
+          }
+          text += '\n'
+        }
+        return e.reply(text, true)
+      }
+    },
+    rule: /^#atomcode更新日志$/i
   }
 })
 
