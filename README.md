@@ -2,6 +2,8 @@
 
 AtomCode 的云崽插件 - 把 AI coding agent 接进 QQ 群
 
+中文 | [English](README_EN.md)
+
 ## 功能
 
 - `#atomcode <任务>` - 派发 AI 编码任务
