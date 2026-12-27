@@ -19,6 +19,13 @@
     "#atomcode/session": "./lib/session.js",
     "#atomcode/gate": "./lib/gate.js"
   },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:load": "node --test test/plugin-load.test.mjs",
+    "test:schema": "node --test test/config-schema.test.mjs",
+    "test:components": "node --test test/components.test.mjs",
+    "test:security": "node --test test/security-audit.test.mjs"
+  },
   "keywords": [
     "yunzai",
     "plugin",

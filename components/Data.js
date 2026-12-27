@@ -7,7 +7,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
 import lodash from 'lodash'
+
+const require = createRequire(import.meta.url)
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -87,7 +90,8 @@ class Data {
 
     try {
       const content = fs.readFileSync(filePath, 'utf8')
-      const YAML = await import('yaml')
+      // 同步导入 yaml（yaml 已在 package.json 依赖中）
+      const YAML = require('yaml')
       return YAML.parse(content) || defaultValue
     } catch (err) {
       console.error(`[AtomCode] YAML 文件读取失败 ${filename}:`, err.message)
