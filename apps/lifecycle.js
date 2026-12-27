@@ -20,28 +20,28 @@ app.reg({
     fn: async function(e) {
       return e.reply('登录功能开发中（二期实现扫码通道）', true)
     },
-    rule: /^#atomcode登录$/i
+    rule: /^#(atomcode|ac)登录$/i
   },
   
   usage: {
     fn: async function(e) {
       return e.reply('额度查询功能开发中', true)
     },
-    rule: /^#atomcode额度$/i
+    rule: /^#(atomcode|ac)额度$/i
   },
   
   install: {
     fn: async function(e) {
       return e.reply('安装功能开发中（阶段一实现安装托管）', true)
     },
-    rule: /^#atomcode安装$/i
+    rule: /^#(atomcode|ac)安装$/i
   },
   
   update: {
     fn: async function(e) {
       return e.reply('更新检查功能开发中', true)
     },
-    rule: /^#atomcode更新$/i
+    rule: /^#(atomcode|ac)更新$/i
   }
 })
 

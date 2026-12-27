@@ -20,7 +20,7 @@ app.reg({
       const helpText = [
         '【AtomCode 插件】',
         '',
-        '指令列表：',
+        '指令列表（支持缩写 #ac）：',
         '#atomcode <任务> - 派发 AI 编码任务',
         '#atomcode新会话 - 开始新会话',
         '#atomcode目录 [路径] - 查看/切换工作目录',
@@ -47,7 +47,7 @@ app.reg({
       
       return e.reply(helpText, true)
     },
-    rule: /^#atomcode帮助$/i
+    rule: /^#(atomcode|ac)帮助$/i
   },
 
   version: {
@@ -96,7 +96,7 @@ app.reg({
         return e.reply(text, true)
       }
     },
-    rule: /^#atomcode版本$/i
+    rule: /^#(atomcode|ac)版本$/i
   }
 })
 

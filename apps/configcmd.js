@@ -19,21 +19,21 @@ app.reg({
     fn: async function(e) {
       return e.reply('配置摘要功能开发中（FMC 本体可用面板图形化配置）', true)
     },
-    rule: /^#atomcode配置$/i
+    rule: /^#(atomcode|ac)配置$/i
   },
   
   directory: {
     fn: async function(e) {
       return e.reply('目录管理功能开发中', true)
     },
-    rule: /^#atomcode目录/i
+    rule: /^#(atomcode|ac)目录/i
   },
   
   process: {
     fn: async function(e) {
       return e.reply('过程档位切换功能开发中（二期实现）', true)
     },
-    rule: /^#atomcode过程/i
+    rule: /^#(atomcode|ac)过程/i
   }
 })
 

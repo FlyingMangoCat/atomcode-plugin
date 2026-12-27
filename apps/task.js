@@ -20,21 +20,21 @@ app.reg({
       // 一期占位：返回提示
       return e.reply('任务派发功能开发中，请先使用 #atomcode帮助 查看指令列表', true)
     },
-    rule: /^#atomcode\s+(?!新会话|停止|目录|过程|登录|额度|安装|更新|配置|帮助)/i
+    rule: /^#(atomcode|ac)(\s+|(?!新会话|停止|目录|过程|登录|额度|安装|更新|配置|帮助|版本)).*$/i
   },
   
   newSession: {
     fn: async function(e) {
       return e.reply('新会话功能开发中', true)
     },
-    rule: /^#atomcode新会话$/i
+    rule: /^#(atomcode|ac)新会话$/i
   },
   
   stop: {
     fn: async function(e) {
       return e.reply('停止功能开发中', true)
     },
-    rule: /^#atomcode停止$/i
+    rule: /^#(atomcode|ac)停止$/i
   }
 })
 
