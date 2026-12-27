@@ -25,7 +25,7 @@ AtomCode 的云崽插件 - 把 AI coding agent 接进 QQ 群
 
 ### 安装步骤
 
-1. 克隆仓库到云崽插件目录（两源任选其一）：
+1. 克隆仓库到云崽插件目录（三源任选其一）：
 
 **Gitee（国内推荐）**：
 ```bash
@@ -37,6 +37,12 @@ git clone https://gitee.com/huifeidemangguomao/atomcode-plugin.git
 ```bash
 cd Yunzai/plugins
 git clone https://gitcode.com/huifeidemangguomao/atomcode-plugin.git
+```
+
+**GitHub（国际）**：
+```bash
+cd Yunzai/plugins
+git clone https://github.com/FlyingMangoCat/atomcode-plugin.git
 ```
 
 2. 安装依赖：
