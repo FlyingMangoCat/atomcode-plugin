@@ -45,4 +45,4 @@ app.reg({
   }
 })
 
-export const lifecycle = app.v3App()
+export default app

@@ -38,4 +38,4 @@ app.reg({
   }
 })
 
-export const task = app.v3App()
+export default app

@@ -13,19 +13,24 @@
 
 import Version from '#atomcode/Version'
 
-// 导出所有 apps 模块
+// segment 兼容（照 miao 的写法；oicq 在核心环境可用，独立环境容错跳过）
+try {
+  if (!global.segment)
+    global.segment = (await import('oicq')).segment
+
+  if (!segment.button)
+    segment.button = () => ""
+} catch {
+  // oicq 不可用（独立测试环境或非 icqq 协议核心），跳过兼容
+}
+
+// 导出所有 apps 模块（照 miao 的写法：{ apps: { help: class, task: class, ... } }）
 export * from './apps/index.js'
 
-// 初始化日志
-const version = Version.version
-const coreType = Version.coreType()
-
-console.log(`[AtomCode] 插件 v${version} 初始化`)
-console.log(`[AtomCode] 核心类型: ${coreType}`)
-
-// 核心联动检测（FMC 专属功能）
-if (coreType === 'fmc') {
-  console.log('[AtomCode] 检测到 FMC 核心，启用联动功能（门禁/面板/台账）')
+// 初始化日志（照 miao 的写法：优先 Bot.logger，fallback console.log）
+if (typeof Bot !== 'undefined' && Bot?.logger?.info) {
+  Bot.logger.info('---------^_^---------')
+  Bot.logger.info(`AtomCode插件${Version.version}初始化~`)
 } else {
-  console.log('[AtomCode] 独立模式运行（无核心联动）')
+  console.log(`AtomCode插件${Version.version}初始化~`)
 }

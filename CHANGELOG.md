@@ -13,7 +13,7 @@
   * `Format.js`：格式化工具（代码块、时间、进度条、文件大小）
   * `common/Plugin.js`：V3 基类（自包含，不依赖核心，含 awaitContext）
 * 指令层（4 个 app，12 条指令）
-  * `help.js`：`#atomcode帮助` - 显示指令列表 + 风险声明；`#atomcode更新日志` - 渲染版本更新日志卡片（e.runtime.render + 文字降级）
+  * `help.js`：`#atomcode帮助` - 显示指令列表 + 风险声明；`#atomcode版本` - 渲染版本更新日志卡片（e.runtime.render + 文字降级）
   * `task.js`：`#atomcode <任务>` / `#atomcode新会话` / `#atomcode停止`
   * `lifecycle.js`：`#atomcode登录` / `#atomcode额度` / `#atomcode安装` / `#atomcode更新`
   * `configcmd.js`：`#atomcode配置` / `#atomcode目录` / `#atomcode过程`

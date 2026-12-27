@@ -31,7 +31,7 @@ app.reg({
         '#atomcode安装 - 安装/更新 atomcode',
         '#atomcode更新 - 检查上游新版',
         '#atomcode配置 - 查看配置摘要',
-        '#atomcode更新日志 - 查看版本更新日志',
+        '#atomcode版本 - 查看版本与更新日志',
         '#atomcode帮助 - 显示本帮助',
         '',
         '【权限下放风险提示】',
@@ -50,14 +50,14 @@ app.reg({
     rule: /^#atomcode帮助$/i
   },
 
-  changelog: {
+  version: {
     fn: async function(e) {
       // 渲染版本更新日志卡片
       const changelogs = Version.changelogs
       const currentVersion = Version.currentVersion
 
       if (!changelogs || changelogs.length === 0) {
-        return e.reply('暂无更新日志', true)
+        return e.reply('暂无版本信息', true)
       }
 
       // 使用 FMC 的 e.runtime.render 渲染卡片
@@ -81,8 +81,8 @@ app.reg({
         )
       } catch (err) {
         // 渲染失败降级为文字
-        console.error('[AtomCode] 更新日志渲染失败:', err.message)
-        let text = `【AtomCode 更新日志】当前版本 ${currentVersion}\n\n`
+        console.error('[AtomCode] 版本信息渲染失败:', err.message)
+        let text = `【AtomCode】当前版本 ${currentVersion}\n\n`
         for (const cl of changelogs) {
           text += `版本 ${cl.version}：\n`
           for (const log of cl.logs) {
@@ -96,8 +96,8 @@ app.reg({
         return e.reply(text, true)
       }
     },
-    rule: /^#atomcode更新日志$/i
+    rule: /^#atomcode版本$/i
   }
 })
 
-export const help = app.v3App()
+export default app

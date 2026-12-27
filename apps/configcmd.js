@@ -37,4 +37,4 @@ app.reg({
   }
 })
 
-export const configcmd = app.v3App()
+export default app

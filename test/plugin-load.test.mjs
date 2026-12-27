@@ -14,15 +14,24 @@ const indexPath = pathToFileURL(`${root}index.js`).href
 test('插件入口可导入且导出 apps', async () => {
   const plugin = await import(indexPath)
   
-  // 检查 apps 导出
-  const apps = Object.keys(plugin).filter(k => k !== 'default')
-  assert.ok(apps.length > 0, '应导出至少一个 app')
+  // 照 miao 的导出结构：{ apps: { help: class, task: class, ... } }
+  assert.ok(plugin.apps, '应导出 apps 对象')
+  assert.equal(typeof plugin.apps, 'object', 'apps 应为对象')
   
-  // 检查已知 app 存在
-  assert.ok(apps.includes('help'), '应导出 help app')
-  assert.ok(apps.includes('task'), '应导出 task app')
-  assert.ok(apps.includes('lifecycle'), '应导出 lifecycle app')
-  assert.ok(apps.includes('configcmd'), '应导出 configcmd app')
+  // 检查已知 app 存在（apps 对象的键）
+  const appKeys = Object.keys(plugin.apps)
+  assert.ok(appKeys.length > 0, 'apps 应包含至少一个 app')
+  
+  assert.ok('help' in plugin.apps, '应导出 help app')
+  assert.ok('task' in plugin.apps, '应导出 task app')
+  assert.ok('lifecycle' in plugin.apps, '应导出 lifecycle app')
+  assert.ok('configcmd' in plugin.apps, '应导出 configcmd app')
+  
+  // 每个 app 应为类（有 prototype）
+  for (const key of appKeys) {
+    assert.equal(typeof plugin.apps[key], 'function', `apps.${key} 应为类`)
+    assert.ok(plugin.apps[key].prototype, `apps.${key} 应有 prototype`)
+  }
 })
 
 test('组件别名可解析', async () => {
