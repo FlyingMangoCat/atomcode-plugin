@@ -9,8 +9,9 @@ import help from './help.js'
 import task from './task.js'
 import lifecycle from './lifecycle.js'
 import configcmd from './configcmd.js'
+import telemetrycmd from './telemetrycmd.js'
 
-let apps = { help, task, lifecycle, configcmd }
+let apps = { help, task, lifecycle, configcmd, telemetrycmd }
 let rules = {}
 
 for (let key in apps) {

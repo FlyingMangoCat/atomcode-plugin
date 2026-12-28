@@ -35,3 +35,10 @@ working_dir_whitelist: []
 # 并发限制（同时最多 N 个任务，多出的排队）
 # 默认 1（单任务串行，最安全）
 max_concurrent: 1
+
+# 匿名遥测（默认开启，收集使用数据用于维护开发）
+# 隐私红线：不含任何账号信息——无 QQ 号、群号、聊天内容、硬件信息、精确配置数值
+# 统计数字永不对外公开，仅维护者内部查看
+telemetry:
+  enabled: true
+  endpoint: https://api-forum.liulian-ai.top/api/telemetry/ac

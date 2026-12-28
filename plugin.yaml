@@ -24,12 +24,13 @@ permissions:
     - sh
     - atomcode
   
-  # 网络访问：下载官方构建、连接本地 daemon HTTP API
+  # 网络访问：下载官方构建、连接本地 daemon HTTP API、遥测上报
   net:
     - localhost:13456
     - github.com
     - gitee.com
     - atomcode.atomgit.com
+    - api-forum.liulian-ai.top
   
   # 主人身份：安装/配置/审批决策需要主人权限
   master: true

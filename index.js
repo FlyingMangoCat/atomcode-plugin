@@ -12,6 +12,7 @@
  */
 
 import Version from '#atomcode/Version'
+import telemetry from '#atomcode/telemetry'
 
 // segment 兼容（照 miao 的写法；oicq 在核心环境可用，独立环境容错跳过）
 try {
@@ -34,3 +35,6 @@ if (typeof Bot !== 'undefined' && Bot?.logger?.info) {
 } else {
   console.log(`AtomCode插件${Version.version}初始化~`)
 }
+
+// 启动遥测 tick（分钟级自举：开关现读、注册与上报时刻判定都在 tick 内判定）
+telemetry.start()

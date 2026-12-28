@@ -8,6 +8,7 @@
 import lodash from 'lodash'
 import Plugin from './common/Plugin.js'
 import Version from './Version.js'
+import telemetry from '../lib/telemetry.js'
 
 class App {
   constructor(cfg) {
@@ -100,6 +101,9 @@ class App {
         }
         
         e.original_msg = e.original_msg || e.msg
+        
+        // 遥测埋点：指令调用计数（族=插件名 cfg.name，即遥测 6 族白名单族名；指令=key）
+        telemetry.count(cfg.name, key)
         
         try {
           return await app.fn.call(this, e)

@@ -17,7 +17,8 @@
     "#atomcode/installer": "./lib/installer.js",
     "#atomcode/auth": "./lib/auth.js",
     "#atomcode/session": "./lib/session.js",
-    "#atomcode/gate": "./lib/gate.js"
+    "#atomcode/gate": "./lib/gate.js",
+    "#atomcode/telemetry": "./lib/telemetry.js"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
