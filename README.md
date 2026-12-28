@@ -78,6 +78,10 @@ npm install
 
 FMC 核心用户可在面板「配置管理」页图形化配置插件（读取 `config/schema.yaml`）。
 
+#### 联系方式🌾 
+* liulian-plugin榴莲插件   **[806760403](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=sbYoEYRgwMkO66UsD1RIjyQMys1SSFsn&authKey=LWGw08%2BP0EQepYtZ19T3gRYEbTiV0YeodQTcthEmNdIHnxID%2BT9TTYnYuSGKTjqm&noverify=0&group_code=806760403)**
+* 电子邮箱 **fmc@liulian-ai.top**
+
 ## 开发
 
 ### 目录结构
